@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secret-commit-guard"
+version = "0.1.0"
+description = "Catch API keys, tokens and passwords before you commit them. Scans files or only git's staged lines, installs as a pre-commit hook, never prints the secret value. Offline Python CLI, zero dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["security", "secrets", "api-key", "git", "pre-commit", "cli", "linter"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Software Development :: Tools",
+    "Topic :: Security",
+]
+
+[project.scripts]
+secret-commit-guard = "secret_commit_guard.cli:main"
+scg = "secret_commit_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rahulrawat0/secret-commit-guard"
+
+[tool.setuptools.packages.find]
+where = ["src"]
